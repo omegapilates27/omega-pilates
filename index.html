@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình Tạo Khung Avatar Facebook – Omega Pilates Year End Party 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ tiếng Việt đầy đủ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        omega: {
+                            cream: '#F7F2EA',
+                            sand: '#E8DDCB',
+                            gold: '#C29A5B',
+                            goldLight: '#D4AF6A',
+                            goldDark: '#9A773E',
+                            bordeaux: '#5A0F1B',
+                            bordeauxLight: '#721121',
+                            bordeauxDeep: '#420A13',
+                            charcoal: '#24181A',
+                            muted: '#6B5C5A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F7F2EA;
+            color: #1A1A1A;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Thanh trượt tinh tế theo tông vàng đồng */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #E8DDCB;
+            height: 5px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: #C29A5B;
+            cursor: pointer;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(26, 26, 26, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* Nền ca-rô mờ phía sau Canvas để dễ nhìn vùng trong suốt */
+        .canvas-stage {
+            background-color: #FFFFFF;
+            box-shadow: 0 20px 50px -15px rgba(26, 26, 26, 0.16), 0 0 0 1px rgba(194, 154, 91, 0.35);
+            touch-action: none;
+        }
+        .preset-card.active {
+            border-color: #C29A5B;
+            background-color: #FFFFFF;
+            box-shadow: 0 6px 18px -6px rgba(194, 154, 91, 0.45);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-omega-bordeauxDeep via-omega-bordeaux to-omega-bordeauxLight text-omega-cream border-b border-omega-gold/50 sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full border border-omega-goldLight flex items-center justify-center bg-omega-bordeauxDeep text-omega-goldLight font-serif text-xl font-bold shrink-0 shadow-inner">
+                    Ω
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-serif text-base sm:text-lg text-omega-cream font-semibold leading-tight truncate">
+                        Trình Tạo Khung Avatar Facebook
+                    </h1>
+                    <p class="text-[11px] text-omega-goldLight tracking-widest uppercase truncate">
+                        Omega Pilates • Year End Party 2026
+                    </p>
+                </div>
+            </div>
+            <button id="btnExportTop" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-omega-gold to-omega-goldLight hover:brightness-105 text-omega-bordeauxDeep font-semibold text-sm px-5 py-2.5 rounded-full transition-all shadow-md active:scale-95 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Tải Avatar (.PNG)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- BÊN TRÁI: Bảng Điều Khiển Chia Thẻ -->
+            <div class="lg:col-span-5 xl:col-span-5 space-y-5 order-2 lg:order-1">
+
+                <!-- Mục 1: Ảnh đại diện của bạn/khách mời -->
+                <section class="bg-white border border-omega-sand rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-semibold text-omega-charcoal uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-omega-gold/15 text-omega-goldDark flex items-center justify-center text-xs font-bold">1</span>
+                            Ảnh đại diện của bạn
+                        </h2>
+                        <button id="btnResetPhoto" class="text-xs text-omega-muted hover:text-omega-goldDark underline hidden">
+                            Xóa ảnh
+                        </button>
+                    </div>
+
+                    <label class="flex items-center justify-center gap-2.5 w-full py-3 px-4 border-2 border-dashed border-omega-gold/60 hover:border-omega-gold hover:bg-omega-cream/70 rounded-xl cursor-pointer transition-all text-sm font-medium text-omega-charcoal">
+                        <svg class="w-5 h-5 text-omega-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Tải ảnh chân dung lên</span>
+                        <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                    </label>
+
+                    <div id="photoControls" class="space-y-3 pt-1">
+                        <div>
+                            <div class="flex justify-between text-xs text-omega-muted mb-1">
+                                <span>Phóng to / Thu nhỏ (Zoom)</span>
+                                <span id="photoScaleVal" class="font-semibold text-omega-goldDark">100%</span>
+                            </div>
+                            <input type="range" id="photoScale" min="0.5" max="3" step="0.02" value="1" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-omega-muted mb-1">
+                                <span>Xoay nhẹ ảnh</span>
+                                <span id="photoRotateVal" class="font-semibold text-omega-goldDark">0°</span>
+                            </div>
+                            <input type="range" id="photoRotate" min="-180" max="180" step="1" value="0" class="w-full">
+                        </div>
+                        <p class="text-[11px] text-omega-muted italic flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-omega-goldDark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/>
+                            </svg>
+                            Kéo thả trực tiếp trên khung xem trước để căn chỉnh khuôn mặt.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Mục 2: Logo Omega Pilates -->
+                <section class="bg-white border border-omega-sand rounded-2xl p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-semibold text-omega-charcoal uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-omega-gold/15 text-omega-goldDark flex items-center justify-center text-xs font-bold">2</span>
+                            Logo Omega Pilates
+                        </h2>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-omega-muted">
+                            <input type="checkbox" id="toggleLogo" checked class="accent-omega-gold w-4 h-4 rounded">
+                            <span>Hiện logo</span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="flex-1 min-w-[160px] flex items-center justify-center gap-2 py-2.5 px-3 border border-omega-gold/60 hover:bg-omega-cream rounded-xl cursor-pointer transition-all text-xs font-medium text-omega-charcoal">
+                            <svg class="w-4 h-4 text-omega-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            <span>Tải logo gốc lên</span>
+                            <input type="file" id="logoUpload" accept="image/*" class="hidden">
+                        </label>
+                        <button id="btnResetLogo" class="py-2.5 px-3 rounded-xl border border-omega-sand hover:bg-omega-cream text-xs text-omega-muted transition-colors hidden">
+                            Dùng logo vector mặc định
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-omega-cream/60 rounded-xl px-3.5 py-2.5 border border-omega-sand/70">
+                        <span class="text-xs text-omega-charcoal font-medium">Tự động lọc nền trắng logo</span>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="toggleRemoveWhite" checked class="sr-only peer">
+                            <div class="w-9 h-5 bg-omega-sand rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-omega-gold"></div>
+                        </label>
+                    </div>
+
+                    <!-- Chuyển màu logo -->
+                    <div>
+                        <label class="block text-xs text-omega-muted mb-1.5">Tông màu logo</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-logomode="auto" class="logo-mode-btn py-2 px-2 rounded-lg text-xs font-medium border border-omega-gold bg-omega-gold/10 text-omega-charcoal transition-all">Gốc / Tự động</button>
+                            <button type="button" data-logomode="gold" class="logo-mode-btn py-2 px-2 rounded-lg text-xs font-medium border border-omega-sand bg-white text-omega-muted hover:border-omega-gold/60 transition-all">Vàng đồng</button>
+                            <button type="button" data-logomode="white" class="logo-mode-btn py-2 px-2 rounded-lg text-xs font-medium border border-omega-sand bg-white text-omega-muted hover:border-omega-gold/60 transition-all">Trắng</button>
+                        </div>
+                    </div>
+
+                    <!-- Kích thước & Vị trí logo -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex justify-between text-xs text-omega-muted mb-1">
+                                <span>Kích thước logo</span>
+                                <span id="logoScaleVal" class="font-semibold text-omega-goldDark">100%</span>
+                            </div>
+                            <input type="range" id="logoScale" min="0.5" max="1.6" step="0.02" value="1" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs text-omega-muted mb-1">
+                                <span>Vị trí dọc (Y)</span>
+                                <span id="logoOffsetYVal" class="font-semibold text-omega-goldDark">0px</span>
+                            </div>
+                            <input type="range" id="logoOffsetY" min="-140" max="140" step="2" value="0" class="w-full">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mục 3: Chọn mẫu khung Avatar (3 preset) -->
+                <section class="bg-white border border-omega-sand rounded-2xl p-5 shadow-sm space-y-3">
+                    <h2 class="text-sm font-semibold text-omega-charcoal uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-omega-gold/15 text-omega-goldDark flex items-center justify-center text-xs font-bold">3</span>
+                        Chọn mẫu khung Avatar
+                    </h2>
+
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button type="button" data-preset="classic" class="preset-card active text-left p-3 rounded-xl border-2 border-omega-sand bg-omega-cream/40 transition-all flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full shrink-0 border-2 border-omega-goldLight bg-gradient-to-b from-omega-bordeauxLight to-omega-bordeauxDeep flex items-center justify-center text-omega-goldLight text-xs font-serif font-bold">01</div>
+                            <div>
+                                <div class="text-sm font-semibold text-omega-charcoal">Vòng Cung Đỏ Boocdo</div>
+                                <div class="text-[11px] text-omega-muted">Viền vòng cung đỏ boocdo chuyển sắc & chỉ vàng kép mảnh</div>
+                            </div>
+                        </button>
+
+                        <button type="button" data-preset="luxury" class="preset-card text-left p-3 rounded-xl border-2 border-omega-sand bg-omega-cream/40 transition-all flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full shrink-0 border-2 border-omega-gold bg-omega-bordeaux flex items-center justify-center text-omega-cream text-xs font-serif font-bold">02</div>
+                            <div>
+                                <div class="text-sm font-semibold text-omega-charcoal">Ruy-băng Nhung Lì</div>
+                                <div class="text-[11px] text-omega-muted">Dải ruy-băng bo góc dưới đỏ boocdo & hoa văn góc tối giản</div>
+                            </div>
+                        </button>
+
+                        <button type="button" data-preset="minimal" class="preset-card text-left p-3 rounded-xl border-2 border-omega-sand bg-omega-cream/40 transition-all flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full shrink-0 border-2 border-omega-goldLight bg-omega-bordeauxDeep flex items-center justify-center text-omega-goldLight text-xs font-serif font-bold">03</div>
+                            <div>
+                                <div class="text-sm font-semibold text-omega-charcoal">Hoàng Gia Pháo Hoa</div>
+                                <div class="text-[11px] text-omega-muted">Đỏ boocdo sâu (#420A13), ánh sáng vàng đồng & pháo hoa nét mảnh</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Mục 4: Tùy chỉnh nội dung sự kiện -->
+                <section class="bg-white border border-omega-sand rounded-2xl p-5 shadow-sm space-y-4">
+                    <h2 class="text-sm font-semibold text-omega-charcoal uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-omega-gold/15 text-omega-goldDark flex items-center justify-center text-xs font-bold">4</span>
+                        Tùy chỉnh nội dung sự kiện
+                    </h2>
+
+                    <div>
+                        <label class="block text-xs text-omega-muted mb-1">Tiêu đề chính</label>
+                        <input type="text" id="eventTitle" value="YEAR END PARTY 2026" class="w-full bg-omega-cream/50 border border-omega-sand rounded-lg px-3 py-2 text-sm text-omega-charcoal font-medium focus:outline-none focus:border-omega-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-omega-muted mb-1">Phụ đề (Ngày & Địa chỉ)</label>
+                        <input type="text" id="eventSubtitle" value="26.12.2026 • 83 Xuân Diệu" class="w-full bg-omega-cream/50 border border-omega-sand rounded-lg px-3 py-2 text-sm text-omega-charcoal focus:outline-none focus:border-omega-gold">
+                    </div>
+                        </button>
+
+                        <button type="button" data-preset="luxury" class="preset-card text-left p-3 rounded-xl border-2 border-omega-sand bg-omega-cream/40 transition-all flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full shrink-0 border-2 border-omega-goldDark bg-omega-charcoal flex items-center justify-center text-omega-goldLight text-xs font-serif font-bold">02</div>
+                            <div>
+                                <div class="text-sm font-semibold text-omega-charcoal">Luxury Dạ Tiệc</div>
+                                <div class="text-[11px] text-omega-muted">Nền viền tối sang trọng ở đáy, kim tuyến vàng và pháo hoa nét mảnh</div>
+                            </div>
+                        </button>
+
+                        <button type="button" data-preset="minimal" class="preset-card text-left p-3 rounded-xl border-2 border-omega-sand bg-omega-cream/40 transition-all flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full shrink-0 border-2 border-omega-gold bg-omega-cream flex items-center justify-center text-omega-charcoal text-xs font-serif font-bold">03</div>
+                            <div>
+                                <div class="text-sm font-semibold text-omega-charcoal">Beige Minimalist</div>
+                                <div class="text-[11px] text-omega-muted">Tông be/kem thanh lịch nhẹ nhàng, khung tròn cát vàng tự nhiên</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Mục 4: Tùy chỉnh nội dung sự kiện -->
+                <section class="bg-white border border-omega-sand rounded-2xl p-5 shadow-sm space-y-4">
+                    <h2 class="text-sm font-semibold text-omega-charcoal uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-omega-gold/15 text-omega-goldDark flex items-center justify-center text-xs font-bold">4</span>
+                        Tùy chỉnh nội dung sự kiện
+                    </h2>
+
+                    <div>
+                        <label class="block text-xs text-omega-muted mb-1">Tiêu đề chính</label>
+                        <input type="text" id="eventTitle" value="YEAR END PARTY 2026" class="w-full bg-omega-cream/50 border border-omega-sand rounded-lg px-3 py-2 text-sm text-omega-charcoal font-medium focus:outline-none focus:border-omega-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-omega-muted mb-1">Phụ đề (Thời gian & Địa điểm)</label>
+                        <input type="text" id="eventSubtitle" value="19h • 26/12/2026 • 83 Xuân Diệu" class="w-full bg-omega-cream/50 border border-omega-sand rounded-lg px-3 py-2 text-sm text-omega-charcoal focus:outline-none focus:border-omega-gold">
+                    </div>
+
+                    <div class="flex items-center justify-between bg-omega-cream/60 rounded-xl px-3.5 py-2.5 border border-omega-sand/70">
+                        <span class="text-xs text-omega-charcoal font-medium">Hiệu ứng lấp lánh vàng nhẹ</span>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="toggleSparkle" checked class="sr-only peer">
+                            <div class="w-9 h-5 bg-omega-sand rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-omega-gold"></div>
+                        </label>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- BÊN PHẢI: Khung Xem Trước Lớn Căn Giữa & Nút Xuất File -->
+            <div class="lg:col-span-7 xl:col-span-7 flex flex-col items-center lg:sticky lg:top-24 order-1 lg:order-2">
+                <div class="w-full max-w-[540px] flex flex-col items-center">
+
+                    <!-- Thanh công cụ xem trước -->
+                    <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+                        <span class="text-xs uppercase tracking-widest text-omega-goldDark font-semibold flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-omega-gold animate-pulse"></span>
+                            Xem trước 1:1 (1080 × 1080 px)
+                        </span>
+                        <label class="inline-flex items-center gap-2 bg-white border border-omega-sand px-3 py-1.5 rounded-full text-xs text-omega-charcoal cursor-pointer shadow-sm select-none">
+                            <input type="checkbox" id="toggleFbMask" checked class="accent-omega-gold w-3.5 h-3.5 rounded">
+                            <span>Mô phỏng cắt tròn Facebook</span>
+                        </label>
+                    </div>
+
+                    <!-- Khung chứa Canvas 1:1 -->
+                    <div class="relative w-full aspect-square rounded-2xl overflow-hidden canvas-stage">
+                        <canvas id="avatarCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                    </div>
+
+                    <!-- 2 Nút Xuất File -->
+                    <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                        <button id="btnExportFull" class="flex items-center justify-center gap-2 bg-gradient-to-r from-omega-bordeauxDeep via-omega-bordeaux to-omega-bordeauxLight hover:brightness-110 text-omega-cream font-semibold text-sm px-5 py-3.5 rounded-xl transition-all shadow-lg active:scale-[0.98]">
+                            <svg class="w-4 h-4 text-omega-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Tải Avatar hoàn chỉnh (.PNG)
+                        </button>
+
+                        <button id="btnExportFrame" class="flex items-center justify-center gap-2 bg-white hover:bg-omega-cream text-omega-bordeauxDeep border-2 border-omega-gold font-semibold text-sm px-5 py-3.5 rounded-xl transition-all shadow-sm active:scale-[0.98]">
+                            <svg class="w-4 h-4 text-omega-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5z"/>
+                            </svg>
+                            Tải riêng Khung trong suốt (.PNG)
+                        </button>
+                    </div>
+
+                    <p class="text-[11px] text-omega-muted text-center mt-3 leading-relaxed">
+                        * Khung trong suốt chỉ xuất phần viền + logo + chữ để bạn ghép dễ dàng trên Canva, CapCut hoặc khung Facebook.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Thông báo -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-omega-bordeauxDeep border border-omega-goldLight text-omega-cream px-5 py-3 rounded-full shadow-2xl text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <svg class="w-4 h-4 text-omega-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMsg">Đã tải ảnh thành công!</span>
+    </div>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('avatarCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const SIZE = 1080;
+            canvas.width = SIZE;
+            canvas.height = SIZE;
+
+            // Trạng thái ứng dụng
+            const state = {
+                preset: 'classic', // 'classic' | 'luxury' | 'minimal'
+                photo: null,
+                photoX: 0,
+                photoY: 0,
+                photoScale: 1,
+                photoRotate: 0,
+                showFbMask: true,
+
+                showLogo: true,
+                customLogo: null,       // HTMLImageElement gốc
+                processedLogo: null,    // Offscreen canvas đã xử lý nền/màu
+                removeWhite: true,
+                logoMode: 'auto',       // 'auto' | 'gold' | 'white'
+                logoScale: 1,
+                logoOffsetY: 0,
+
+                title: 'YEAR END PARTY 2026',
+                subtitle: '26.12.2026 • 83 Xuân Diệu',
+                showSparkle: true
+            };
+
+            // Tham chiếu DOM
+            const photoUpload = document.getElementById('photoUpload');
+            const btnResetPhoto = document.getElementById('btnResetPhoto');
+            const photoScaleInput = document.getElementById('photoScale');
+            const photoScaleVal = document.getElementById('photoScaleVal');
+            const photoRotateInput = document.getElementById('photoRotate');
+            const photoRotateVal = document.getElementById('photoRotateVal');
+
+            const toggleLogo = document.getElementById('toggleLogo');
+            const logoUpload = document.getElementById('logoUpload');
+            const btnResetLogo = document.getElementById('btnResetLogo');
+            const toggleRemoveWhite = document.getElementById('toggleRemoveWhite');
+            const logoScaleInput = document.getElementById('logoScale');
+            const logoScaleVal = document.getElementById('logoScaleVal');
+            const logoOffsetYInput = document.getElementById('logoOffsetY');
+            const logoOffsetYVal = document.getElementById('logoOffsetYVal');
+
+            const eventTitleInput = document.getElementById('eventTitle');
+            const eventSubtitleInput = document.getElementById('eventSubtitle');
+            const toggleSparkle = document.getElementById('toggleSparkle');
+            const toggleFbMask = document.getElementById('toggleFbMask');
+
+            // Toast thông báo
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toastMsg').textContent = msg;
+                toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                }, 2600);
+            }
+
+            // Xử lý logo tải lên (tự động lọc nền trắng + chuyển màu nếu chọn)
+            function processCustomLogo() {
+                if (!state.customLogo) {
+                    state.processedLogo = null;
+                    return;
+                }
+                const img = state.customLogo;
+                const off = document.createElement('canvas');
+                off.width = img.width;
+                off.height = img.height;
+                const octx = off.getContext('2d');
+                octx.drawImage(img, 0, 0);
+
+                if (state.removeWhite || state.logoMode !== 'auto') {
+                    const imgData = octx.getImageData(0, 0, off.width, off.height);
+                    const d = imgData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+                        if (a < 10) continue;
+
+                        const brightness = (r + g + b) / 3;
+                        if (state.removeWhite && brightness > 235) {
+                            // Làm trong suốt nền trắng mượt mà
+                            d[i + 3] = brightness > 248 ? 0 : Math.round((248 - brightness) * 18);
+                        }
+
+                        if (d[i + 3] > 0) {
+                            if (state.logoMode === 'gold') {
+                                d[i] = 205; d[i + 1] = 165; d[i + 2] = 98;
+                            } else if (state.logoMode === 'white') {
+                                d[i] = 250; d[i + 1] = 246; d[i + 2] = 238;
+                            }
+                        }
+                    }
+                    octx.putImageData(imgData, 0, 0);
+                }
+                state.processedLogo = off;
+            }
+
+            // Vẽ logo vector sắc nét mô phỏng đúng logo Omega Pilates
+            function drawVectorOmegaLogo(cx, cy, width, colorPrimary, colorAccent) {
+                const scale = width / 440;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(scale, scale);
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Chữ Ωmega (Ω lớn hơn chữ mega một chút)
+                ctx.fillStyle = colorPrimary;
+                ctx.font = '500 108px "Playfair Display", Georgia, serif';
+                ctx.fillText('Ω', -118, -22);
+                ctx.font = '400 84px "Playfair Display", Georgia, serif';
+                ctx.fillText('mega', 22, -16);
+
+                // Dòng gạch ngang — P I L A T E S —
+                ctx.strokeStyle = colorAccent;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(-165, 36);
+                ctx.lineTo(-95, 36);
+                ctx.moveTo(95, 36);
+                ctx.lineTo(165, 36);
+                ctx.stroke();
+
+                ctx.fillStyle = colorAccent;
+                ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
+                ctx.fillText('P I L A T E S', 0, 37);
+
+                // Khung chữ nhật TRUE CLASSICAL PILATES
+                ctx.strokeStyle = colorAccent;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-165, 62, 330, 36);
+
+                ctx.font = '500 15px "Be Vietnam Pro", sans-serif';
+                ctx.fillText('T R U E   C L A S S I C A L   P I L A T E S', 0, 81);
+
+                ctx.restore();
+            }
+
+            // Vẽ logo (ưu tiên logo người dùng tải lên)
+            function drawLogoAt(cx, cy, targetWidth, defaultPrimary, defaultAccent) {
+                if (!state.showLogo) return;
+                const finalW = targetWidth * state.logoScale;
+                const finalY = cy + state.logoOffsetY;
+
+                if (state.processedLogo) {
+                    const ratio = state.processedLogo.height / state.processedLogo.width;
+                    const finalH = finalW * ratio;
+                    ctx.save();
+                    ctx.drawImage(state.processedLogo, cx - finalW / 2, finalY - finalH / 2, finalW, finalH);
+                    ctx.restore();
+                } else {
+                    let pColor = defaultPrimary;
+                    let aColor = defaultAccent;
+                    if (state.logoMode === 'gold') {
+                        pColor = '#DEC08A';
+                        aColor = '#C29A5B';
+                    } else if (state.logoMode === 'white') {
+                        pColor = '#FAF6EE';
+                        aColor = '#FAF6EE';
+                    }
+                    drawVectorOmegaLogo(cx, finalY, finalW, pColor, aColor);
+                }
+            }
+
+            // Vẽ chữ uốn cong theo cung tròn phía dưới
+            function drawCurvedText(text, cx, cy, radius, startAngle, font, fillStyle, letterSpacing = 0) {
+                if (!text) return;
+                ctx.save();
+                ctx.font = font;
+                ctx.fillStyle = fillStyle;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                const chars = text.split('');
+                const totalWidth = chars.reduce((acc, ch) => acc + ctx.measureText(ch).width + letterSpacing, -letterSpacing);
+                const totalAngle = totalWidth / radius;
+                let angle = startAngle + totalAngle / 2;
+
+                for (let i = 0; i < chars.length; i++) {
+                    const ch = chars[i];
+                    const cw = ctx.measureText(ch).width;
+                    const charAngle = angle - (cw / 2) / radius;
+                    ctx.save();
+                    ctx.translate(cx + Math.cos(charAngle) * radius, cy + Math.sin(charAngle) * radius);
+                    ctx.rotate(charAngle - Math.PI / 2);
+                    ctx.fillText(ch, 0, 0);
+                    ctx.restore();
+                    angle -= (cw + letterSpacing) / radius;
+                }
+                ctx.restore();
+            }
+
+            // Vẽ các hạt lấp lánh vàng nhẹ
+            function drawSparkles(color) {
+                if (!state.showSparkle) return;
+                const pts = [
+                    [190, 220, 12], [890, 210, 14], [140, 480, 9], [940, 450, 10],
+                    [230, 810, 8], [850, 820, 9], [540, 98, 10], [320, 130, 6], [760, 135, 7]
+                ];
+                ctx.save();
+                ctx.fillStyle = color;
+                pts.forEach(([x, y, r]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y - r);
+                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.quadraticCurveTo(x, y, x, y + r);
+                    ctx.quadraticCurveTo(x, y, x - r, y);
+                    ctx.quadraticCurveTo(x, y, x, y - r);
+                    ctx.fill();
+                });
+                ctx.restore();
+            }
+
+            // Vẽ pháo hoa nét mảnh minimalist (cho mẫu Luxury)
+            function drawMinimalFirework(cx, cy, radius, color) {
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                const rays = 16;
+                for (let i = 0; i < rays; i++) {
+                    const a = (i / rays) * Math.PI * 2;
+                    const inner = i % 2 === 0 ? radius * 0.28 : radius * 0.45;
+                    const outer = i % 2 === 0 ? radius : radius * 0.72;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+                    ctx.lineTo(cx + Math.cos(a) * outer, cy + Math.sin(a) * outer);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // Vẽ nền mặc định thanh lịch khi chưa chọn ảnh
+            function drawDefaultPlaceholder() {
+                const grad = ctx.createRadialGradient(SIZE / 2, SIZE * 0.42, 60, SIZE / 2, SIZE / 2, SIZE * 0.65);
+                grad.addColorStop(0, '#FBF8F3');
+                grad.addColorStop(0.55, '#E8DDCB');
+                grad.addColorStop(1, '#5A0F1B');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, SIZE, SIZE);
+
+                // Icon hướng dẫn tải ảnh nhẹ nhàng ở giữa
+                ctx.save();
+                ctx.strokeStyle = 'rgba(66, 10, 19, 0.28)';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(SIZE / 2, SIZE * 0.39, 54, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(SIZE / 2, SIZE * 0.37, 17, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(SIZE / 2, SIZE * 0.445, 29, Math.PI * 1.15, Math.PI * 1.85);
+                ctx.stroke();
+
+                ctx.fillStyle = 'rgba(66, 10, 19, 0.55)';
+                ctx.font = '500 24px "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Tải ảnh chân dung của bạn lên', SIZE / 2, SIZE * 0.49);
+                ctx.restore();
+            }
+
+            // Vẽ phần khung (Frame Overlay) theo 3 preset đỏ boocdo sang trọng
+            function drawFrameOverlay() {
+                const cx = SIZE / 2;
+                const cy = SIZE / 2;
+                const titleText = (state.title || '').trim();
+                const subText = (state.subtitle || '').trim();
+
+                // Gradient vàng đồng dùng chung
+                const goldGrad = ctx.createLinearGradient(0, 0, SIZE, SIZE);
+                goldGrad.addColorStop(0, '#F2D9A2');
+                goldGrad.addColorStop(0.35, '#D4AF6A');
+                goldGrad.addColorStop(0.7, '#C29A5B');
+                goldGrad.addColorStop(1, '#9A773E');
+
+                if (state.preset === 'classic') {
+                    // --- MẪU 1: VIỀN VÒNG CUNG ĐỎ BOOCDO CHUYỂN SẮC & CHỈ VÀNG KÉP MẢNH ---
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2, 0, Math.PI * 2);
+                    ctx.clip();
+
+                    // Dải vòng cung đỏ boocdo chuyển sắc ở đáy
+                    const botGrad = ctx.createLinearGradient(0, SIZE * 0.62, 0, SIZE);
+                    botGrad.addColorStop(0, 'rgba(114, 17, 33, 0)');
+                    botGrad.addColorStop(0.42, 'rgba(90, 15, 27, 0.88)');
+                    botGrad.addColorStop(1, 'rgba(66, 10, 19, 0.98)');
+                    ctx.fillStyle = botGrad;
+                    ctx.fillRect(0, SIZE * 0.62, SIZE, SIZE * 0.38);
+
+                    // Ánh đỏ boocdo nhẹ trên đỉnh giúp logo vàng/kem nổi bật
+                    const topGrad = ctx.createLinearGradient(0, 0, 0, SIZE * 0.24);
+                    topGrad.addColorStop(0, 'rgba(66, 10, 19, 0.84)');
+                    topGrad.addColorStop(1, 'rgba(90, 15, 27, 0)');
+                    ctx.fillStyle = topGrad;
+                    ctx.fillRect(0, 0, SIZE, SIZE * 0.24);
+
+                    // Đường cong phân cách chỉ vàng mảnh phía dưới
+                    ctx.strokeStyle = 'rgba(212, 175, 106, 0.85)';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(cx, SIZE * 1.38, SIZE * 0.66, Math.PI * 1.25, Math.PI * 1.75);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Viền đôi vàng kim mảnh bao quanh hình tròn
+                    ctx.strokeStyle = goldGrad;
+                    ctx.lineWidth = 10;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2 - 14, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2 - 30, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Chữ sự kiện phía dưới
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = '#E8CA8C';
+                    ctx.font = '700 44px "Playfair Display", Georgia, serif';
+                    ctx.fillText(titleText, cx, 856, 780);
+
+                    ctx.fillStyle = '#F7F2EA';
+                    ctx.font = '400 24px "Be Vietnam Pro", sans-serif';
+                    ctx.fillText(subText, cx, 908, 720);
+
+                    // Logo Omega Pilates vàng đồng / kem nổi bật trên nền đỏ boocdo
+                    drawLogoAt(cx, 126, 250, '#F7F2EA', '#D4AF6A');
+                    drawSparkles('rgba(212, 175, 106, 0.88)');
+
+                } else if (state.preset === 'luxury') {
+                    // --- MẪU 2: DẢI RUY-BĂNG BO GÓC DƯỚI ĐỎ BOOCDO NHUNG LÌ + HOA VĂN GÓC ---
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2, 0, Math.PI * 2);
+                    ctx.clip();
+
+                    // Nền đỏ boocdo mỏng ở đỉnh
+                    const topGrad = ctx.createLinearGradient(0, 0, 0, SIZE * 0.22);
+                    topGrad.addColorStop(0, 'rgba(66, 10, 19, 0.86)');
+                    topGrad.addColorStop(1, 'rgba(66, 10, 19, 0)');
+                    ctx.fillStyle = topGrad;
+                    ctx.fillRect(0, 0, SIZE, SIZE * 0.22);
+                    ctx.restore();
+
+                    // Viền tròn đỏ boocdo + chỉ vàng
+                    ctx.strokeStyle = '#5A0F1B';
+                    ctx.lineWidth = 20;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2 - 10, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.strokeStyle = goldGrad;
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2 - 22, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Dải ruy-băng bo góc dưới màu đỏ boocdo nhung lì
+                    const rbW = 660;
+                    const rbH = 132;
+                    const rbX = cx - rbW / 2;
+                    const rbY = 788;
+
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(26, 4, 8, 0.45)';
+                    ctx.shadowBlur = 24;
+                    ctx.shadowOffsetY = 8;
+
+                    const ribbonGrad = ctx.createLinearGradient(rbX, rbY, rbX + rbW, rbY + rbH);
+                    ribbonGrad.addColorStop(0, '#420A13');
+                    ribbonGrad.addColorStop(0.5, '#721121');
+                    ribbonGrad.addColorStop(1, '#420A13');
+                    ctx.fillStyle = ribbonGrad;
+                    ctx.beginPath();
+                    ctx.roundRect(rbX, rbY, rbW, rbH, 26);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Viền vàng đồng & hoa văn góc tối giản trong ruy-băng
+                    ctx.strokeStyle = '#D4AF6A';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.roundRect(rbX + 8, rbY + 8, rbW - 16, rbH - 16, 20);
+                    ctx.stroke();
+
+                    // Hoa văn 4 góc nhỏ bên trong ruy-băng
+                    ctx.fillStyle = '#F2D9A2';
+                    [
+                        [rbX + 24, rbY + 24],
+                        [rbX + rbW - 24, rbY + 24],
+                        [rbX + 24, rbY + rbH - 24],
+                        [rbX + rbW - 24, rbY + rbH - 24]
+                    ].forEach(([gx, gy]) => {
+                        ctx.beginPath();
+                        ctx.arc(gx, gy, 3.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                    // Chữ sự kiện căn giữa ruy-băng
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = '#F2D9A2';
+                    ctx.font = '700 40px "Playfair Display", Georgia, serif';
+                    ctx.fillText(titleText, cx, rbY + 50, rbW - 70);
+
+                    ctx.fillStyle = '#F7F2EA';
+                    ctx.font = '400 22px "Be Vietnam Pro", sans-serif';
+                    ctx.fillText(subText, cx, rbY + 94, rbW - 90);
+
+                    // Logo trên đỉnh (vàng đồng/kem)
+                    drawLogoAt(cx, 126, 250, '#F7F2EA', '#D4AF6A');
+                    drawSparkles('rgba(212, 175, 106, 0.85)');
+
+                } else {
+                    // --- MẪU 3: HOÀNG GIA ĐỎ BOOCDO SÂU (#420A13) + ÁNH SÁNG VÀNG & PHÁO HOA NÉT MẢNH ---
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2, 0, Math.PI * 2);
+                    ctx.clip();
+
+                    // Nền đỏ boocdo sâu chuyển sắc ở đáy
+                    const royalGrad = ctx.createLinearGradient(0, SIZE * 0.56, 0, SIZE);
+                    royalGrad.addColorStop(0, 'rgba(66, 10, 19, 0)');
+                    royalGrad.addColorStop(0.38, 'rgba(66, 10, 19, 0.90)');
+                    royalGrad.addColorStop(1, 'rgba(50, 7, 14, 0.98)');
+                    ctx.fillStyle = royalGrad;
+                    ctx.fillRect(0, SIZE * 0.56, SIZE, SIZE * 0.44);
+
+                    // Ánh sáng vàng đồng tỏa dịu phía sau chữ
+                    const glow = ctx.createRadialGradient(cx, 840, 20, cx, 840, 320);
+                    glow.addColorStop(0, 'rgba(212, 175, 106, 0.28)');
+                    glow.addColorStop(1, 'rgba(212, 175, 106, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.fillRect(0, 520, SIZE, 560);
+
+                    // Ánh đỏ boocdo sâu trên đỉnh
+                    const topGrad = ctx.createLinearGradient(0, 0, 0, SIZE * 0.26);
+                    topGrad.addColorStop(0, 'rgba(66, 10, 19, 0.88)');
+                    topGrad.addColorStop(1, 'rgba(66, 10, 19, 0)');
+                    ctx.fillStyle = topGrad;
+                    ctx.fillRect(0, 0, SIZE, SIZE * 0.26);
+                    ctx.restore();
+
+                    // Pháo hoa nét mảnh minimalist hai bên
+                    drawMinimalFirework(190, 745, 58, 'rgba(212, 175, 106, 0.65)');
+                    drawMinimalFirework(890, 745, 58, 'rgba(212, 175, 106, 0.65)');
+
+                    // Viền hoàng gia vàng đồng kép
+                    ctx.strokeStyle = goldGrad;
+                    ctx.lineWidth = 12;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2 - 12, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.strokeStyle = 'rgba(232, 221, 203, 0.55)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, SIZE / 2 - 34, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Chữ uốn cong phía dưới + thông tin căn giữa
+                    drawCurvedText(titleText, cx, cy, 430, Math.PI / 2, '700 42px "Playfair Display", Georgia, serif', '#E8CA8C', 2);
+
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#F7F2EA';
+                    ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
+                    ctx.fillText(subText, cx, 855, 680);
+
+                    // Logo trên đỉnh tông vàng đồng / kem
+                    drawLogoAt(cx, 128, 255, '#F7F2EA', '#D4AF6A');
+                    drawSparkles('rgba(242, 217, 162, 0.95)');
+                }
+            }
+
+            // Hàm vẽ chính lên Canvas
+            function render(options = { frameOnly: false, showMask: state.showFbMask }) {
+                ctx.clearRect(0, 0, SIZE, SIZE);
+
+                if (!options.frameOnly) {
+                    if (state.photo) {
+                        // Vẽ ảnh chân dung với zoom, xoay và vị trí kéo thả
+                        ctx.save();
+                        ctx.translate(SIZE / 2 + state.photoX, SIZE / 2 + state.photoY);
+                        ctx.rotate((state.photoRotate * Math.PI) / 180);
+
+                        const coverScale = Math.max(SIZE / state.photo.width, SIZE / state.photo.height);
+                        const drawW = state.photo.width * coverScale * state.photoScale;
+                        const drawH = state.photo.height * coverScale * state.photoScale;
+                        ctx.drawImage(state.photo, -drawW / 2, -drawH / 2, drawW, drawH);
+                        ctx.restore();
+                    } else {
+                        drawDefaultPlaceholder();
+                    }
+                }
+
+                // Vẽ lớp khung Avatar (viền + logo + chữ)
+                drawFrameOverlay();
+
+                // Vẽ vòng tròn mờ mô phỏng cách hiển thị cắt tròn trên Facebook
+                if (options.showMask && !options.frameOnly) {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(66, 10, 19, 0.55)';
+                    ctx.beginPath();
+                    ctx.rect(0, 0, SIZE, SIZE);
+                    ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2, 0, Math.PI * 2, true);
+                    ctx.fill();
+
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+                    ctx.setLineDash([12, 10]);
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2 - 2, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            // --- Kéo thả ảnh trực tiếp trên Canvas (chuột & cảm ứng) ---
+            let isDragging = false;
+            let startX = 0, startY = 0;
+
+            function getPointerPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * (SIZE / rect.width),
+                    y: (clientY - rect.top) * (SIZE / rect.height)
+                };
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!state.photo) return;
+                isDragging = true;
+                const pos = getPointerPos(e);
+                startX = pos.x - state.photoX;
+                startY = pos.y - state.photoY;
+                canvas.setPointerCapture(e.pointerId);
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const pos = getPointerPos(e);
+                state.photoX = pos.x - startX;
+                state.photoY = pos.y - startY;
+                render();
+            });
+            canvas.addEventListener('pointerup', () => { isDragging = false; });
+            canvas.addEventListener('pointercancel', () => { isDragging = false; });
+
+            // --- Sự kiện tải ảnh chân dung ---
+            photoUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        state.photo = img;
+                        state.photoX = 0;
+                        state.photoY = 0;
+                        state.photoScale = 1;
+                        state.photoRotate = 0;
+                        photoScaleInput.value = 1;
+                        photoScaleVal.textContent = '100%';
+                        photoRotateInput.value = 0;
+                        photoRotateVal.textContent = '0°';
+                        btnResetPhoto.classList.remove('hidden');
+                        render();
+                        showToast('Đã tải ảnh chân dung lên!');
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            btnResetPhoto.addEventListener('click', () => {
+                state.photo = null;
+                photoUpload.value = '';
+                btnResetPhoto.classList.add('hidden');
+                render();
+            });
+
+            photoScaleInput.addEventListener('input', (e) => {
+                state.photoScale = parseFloat(e.target.value);
+                photoScaleVal.textContent = `${Math.round(state.photoScale * 100)}%`;
+                render();
+            });
+
+            photoRotateInput.addEventListener('input', (e) => {
+                state.photoRotate = parseInt(e.target.value, 10);
+                photoRotateVal.textContent = `${state.photoRotate}°`;
+                render();
+            });
+
+            // --- Sự kiện Logo ---
+            toggleLogo.addEventListener('change', (e) => {
+                state.showLogo = e.target.checked;
+                render();
+            });
+
+            logoUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        state.customLogo = img;
+                        processCustomLogo();
+                        btnResetLogo.classList.remove('hidden');
+                        render();
+                        showToast('Đã cập nhật logo riêng của bạn!');
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            btnResetLogo.addEventListener('click', () => {
+                state.customLogo = null;
+                state.processedLogo = null;
+                logoUpload.value = '';
+                btnResetLogo.classList.add('hidden');
+                render();
+            });
+
+            toggleRemoveWhite.addEventListener('change', (e) => {
+                state.removeWhite = e.target.checked;
+                processCustomLogo();
+                render();
+            });
+
+            document.querySelectorAll('.logo-mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.logo-mode-btn').forEach(b => {
+                        b.classList.remove('border-omega-gold', 'bg-omega-gold/10', 'text-omega-charcoal');
+                        b.classList.add('border-omega-sand', 'bg-white', 'text-omega-muted');
+                    });
+                    btn.classList.add('border-omega-gold', 'bg-omega-gold/10', 'text-omega-charcoal');
+                    btn.classList.remove('border-omega-sand', 'bg-white', 'text-omega-muted');
+
+                    state.logoMode = btn.getAttribute('data-logomode');
+                    processCustomLogo();
+                    render();
+                });
+            });
+
+            logoScaleInput.addEventListener('input', (e) => {
+                state.logoScale = parseFloat(e.target.value);
+                logoScaleVal.textContent = `${Math.round(state.logoScale * 100)}%`;
+                render();
+            });
+
+            logoOffsetYInput.addEventListener('input', (e) => {
+                state.logoOffsetY = parseInt(e.target.value, 10);
+                logoOffsetYVal.textContent = `${state.logoOffsetY}px`;
+                render();
+            });
+
+            // --- Sự kiện Chọn mẫu Preset ---
+            document.querySelectorAll('.preset-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    state.preset = card.getAttribute('data-preset');
+                    render();
+                });
+            });
+
+            // --- Sự kiện Nội dung & Hiển thị ---
+            eventTitleInput.addEventListener('input', (e) => { state.title = e.target.value; render(); });
+            eventSubtitleInput.addEventListener('input', (e) => { state.subtitle = e.target.value; render(); });
+            toggleSparkle.addEventListener('change', (e) => { state.showSparkle = e.target.checked; render(); });
+            toggleFbMask.addEventListener('change', (e) => { state.showFbMask = e.target.checked; render(); });
+
+            // --- Xuất file PNG ---
+            function exportCanvas(frameOnly) {
+                try {
+                    render({ frameOnly: frameOnly, showMask: false });
+                    const link = document.createElement('a');
+                    link.download = frameOnly
+                        ? 'KhungTrongSuot_OmegaPilates_YEP2026.png'
+                        : 'Avatar_OmegaPilates_YEP2026.png';
+                    link.href = canvas.toDataURL('image/png', 1.0);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    // Vẽ lại bản xem trước có mask
+                    render();
+                    showToast(frameOnly ? 'Đã tải khung trong suốt (.PNG)!' : 'Đã tải ảnh Avatar 1080×1080 (.PNG)!');
+                } catch (err) {
+                    render();
+                    showToast('Có lỗi khi xuất ảnh, vui lòng thử lại.');
+                }
+            }
+
+            document.getElementById('btnExportTop').addEventListener('click', () => exportCanvas(false));
+            document.getElementById('btnExportFull').addEventListener('click', () => exportCanvas(false));
+            document.getElementById('btnExportFrame').addEventListener('click', () => exportCanvas(true));
+
+            // Vẽ lần đầu khi Google Fonts tải xong
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => render());
+            } else {
+                render();
+            }
+        })();
+    </script>
+</body>
+</html>
