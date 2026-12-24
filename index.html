@@ -78,6 +78,12 @@
             background-color: #FFFFFF;
             box-shadow: 0 6px 18px -6px rgba(194, 154, 91, 0.45);
         }
+        /* Đảm bảo nhấn giữ lưu ảnh hoạt động tốt trên iPhone / iOS Safari */
+        .ios-save-img {
+            -webkit-touch-callout: default !important;
+            -webkit-user-select: auto !important;
+            user-select: auto !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -372,6 +378,55 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
         </svg>
         <span id="toastMsg">Đã tải ảnh thành công!</span>
+    </div>
+
+    <!-- Modal Xem Trước & Lưu Ảnh (Hỗ trợ đầy đủ iPhone / iOS Safari) -->
+    <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-omega-gold/40 flex flex-col max-h-[92vh]">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-omega-bordeauxDeep via-omega-bordeaux to-omega-bordeauxLight px-5 py-3.5 flex items-center justify-between text-omega-cream shrink-0">
+                <div>
+                    <h3 id="modalTitle" class="font-serif font-semibold text-base text-omega-goldLight">Lưu ảnh Avatar (.PNG)</h3>
+                    <p class="text-[11px] text-omega-cream/80">1080 × 1080 px • Chất lượng cao</p>
+                </div>
+                <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-omega-cream transition-colors" aria-label="Đóng">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Hướng dẫn & Ảnh xem trước -->
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 flex flex-col items-center gap-3.5">
+                <div class="w-full bg-omega-cream border border-omega-gold/40 rounded-xl px-3.5 py-2.5 text-xs text-omega-bordeauxDeep leading-relaxed text-center">
+                    <span class="font-semibold">Trên iPhone:</span> Nhấn giữ vào ảnh bên dưới → chọn <span class="font-semibold">"Lưu vào Ảnh"</span> (Save to Photos).
+                </div>
+
+                <div class="w-full aspect-square max-w-[320px] rounded-xl overflow-hidden border border-omega-sand shadow-inner flex items-center justify-center bg-omega-cream/50">
+                    <img id="exportPreviewImg" src="" alt="Ảnh xuất Omega Pilates" class="w-full h-full object-contain ios-save-img" />
+                </div>
+
+                <div class="w-full flex flex-col gap-2.5 pt-1">
+                    <button id="btnShareIos" type="button" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-omega-bordeauxDeep via-omega-bordeaux to-omega-bordeauxLight hover:brightness-110 text-omega-cream font-semibold text-sm px-4 py-3 rounded-xl shadow-md active:scale-[0.98] transition-all">
+                        <svg class="w-4 h-4 text-omega-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        Chia sẻ / Lưu vào Ảnh (iPhone)
+                    </button>
+
+                    <button id="btnDownloadDirect" type="button" class="w-full flex items-center justify-center gap-2 bg-white hover:bg-omega-cream text-omega-bordeauxDeep border border-omega-gold font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm active:scale-[0.98] transition-all">
+                        <svg class="w-4 h-4 text-omega-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        Tải file trực tiếp (Máy tính)
+                    </button>
+
+                    <button id="btnCloseModalBottom" type="button" class="w-full py-2 text-xs font-medium text-omega-muted hover:text-omega-charcoal transition-colors">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -936,6 +991,25 @@
             canvas.addEventListener('pointerup', () => { isDragging = false; });
             canvas.addEventListener('pointercancel', () => { isDragging = false; });
 
+            // Bổ sung sự kiện cảm ứng (touchstart/touchmove/touchend) để kéo mượt trên iPhone Safari không bị cuộn trang
+            canvas.addEventListener('touchstart', (e) => {
+                if (!state.photo || e.touches.length !== 1) return;
+                e.preventDefault();
+                isDragging = true;
+                const pos = getPointerPos(e);
+                startX = pos.x - state.photoX;
+                startY = pos.y - state.photoY;
+            }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                e.preventDefault();
+                const pos = getPointerPos(e);
+                state.photoX = pos.x - startX;
+                state.photoY = pos.y - startY;
+                render();
+            }, { passive: false });
+            canvas.addEventListener('touchend', () => { isDragging = false; });
+
             // --- Sự kiện tải ảnh chân dung ---
             photoUpload.addEventListener('change', (e) => {
                 const file = e.target.files[0];
@@ -984,99 +1058,99 @@
             // --- Sự kiện Logo ---
             toggleLogo.addEventListener('change', (e) => {
                 state.showLogo = e.target.checked;
-                render();
+            // --- Xuất file PNG (Hỗ trợ 3 lớp cho iPhone / iOS Safari) ---
+            const exportModal = document.getElementById('exportModal');
+            const exportPreviewImg = document.getElementById('exportPreviewImg');
+            const modalTitle = document.getElementById('modalTitle');
+            const btnShareIos = document.getElementById('btnShareIos');
+            const btnDownloadDirect = document.getElementById('btnDownloadDirect');
+            let currentExportData = { blob: null, dataUrl: '', filename: '' };
+
+            function closeExportModal() {
+                exportModal.classList.add('hidden');
+                exportModal.classList.remove('flex');
+            }
+
+            document.getElementById('btnCloseModal').addEventListener('click', closeExportModal);
+            document.getElementById('btnCloseModalBottom').addEventListener('click', closeExportModal);
+            exportModal.addEventListener('click', (e) => {
+                if (e.target === exportModal) closeExportModal();
             });
 
-            logoUpload.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        state.customLogo = img;
-                        processCustomLogo();
-                        btnResetLogo.classList.remove('hidden');
-                        render();
-                        showToast('Đã cập nhật logo riêng của bạn!');
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
+            function triggerDirectDownload(dataUrl, filename) {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            function shareImageOnIos(blob, filename) {
+                if (!blob || !navigator.share) return false;
+                try {
+                    const file = new File([blob], filename, { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        navigator.share({
+                            files: [file],
+                            title: filename
+                        }).then(() => {
+                            showToast('Đã mở bảng chia sẻ iOS!');
+                        }).catch(() => {
+                            // Người dùng hủy chia sẻ -> vẫn giữ modal để nhấn giữ lưu ảnh
+                        });
+                        return true;
+                    }
+                } catch (err) {
+                    return false;
+                }
+                return false;
+            }
+
+            btnShareIos.addEventListener('click', () => {
+                const shared = shareImageOnIos(currentExportData.blob, currentExportData.filename);
+                if (!shared) {
+                    showToast('Hãy nhấn giữ trực tiếp vào ảnh bên trên để lưu vào Ảnh!');
+                }
             });
 
-            btnResetLogo.addEventListener('click', () => {
-                state.customLogo = null;
-                state.processedLogo = null;
-                logoUpload.value = '';
-                btnResetLogo.classList.add('hidden');
-                render();
+            btnDownloadDirect.addEventListener('click', () => {
+                if (!currentExportData.dataUrl) return;
+                triggerDirectDownload(currentExportData.dataUrl, currentExportData.filename);
+                showToast('Đang tải file ảnh (.PNG)...');
             });
 
-            toggleRemoveWhite.addEventListener('change', (e) => {
-                state.removeWhite = e.target.checked;
-                processCustomLogo();
-                render();
-            });
-
-            document.querySelectorAll('.logo-mode-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.logo-mode-btn').forEach(b => {
-                        b.classList.remove('border-omega-gold', 'bg-omega-gold/10', 'text-omega-charcoal');
-                        b.classList.add('border-omega-sand', 'bg-white', 'text-omega-muted');
-                    });
-                    btn.classList.add('border-omega-gold', 'bg-omega-gold/10', 'text-omega-charcoal');
-                    btn.classList.remove('border-omega-sand', 'bg-white', 'text-omega-muted');
-
-                    state.logoMode = btn.getAttribute('data-logomode');
-                    processCustomLogo();
-                    render();
-                });
-            });
-
-            logoScaleInput.addEventListener('input', (e) => {
-                state.logoScale = parseFloat(e.target.value);
-                logoScaleVal.textContent = `${Math.round(state.logoScale * 100)}%`;
-                render();
-            });
-
-            logoOffsetYInput.addEventListener('input', (e) => {
-                state.logoOffsetY = parseInt(e.target.value, 10);
-                logoOffsetYVal.textContent = `${state.logoOffsetY}px`;
-                render();
-            });
-
-            // --- Sự kiện Chọn mẫu Preset ---
-            document.querySelectorAll('.preset-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
-                    card.classList.add('active');
-                    state.preset = card.getAttribute('data-preset');
-                    render();
-                });
-            });
-
-            // --- Sự kiện Nội dung & Hiển thị ---
-            eventTitleInput.addEventListener('input', (e) => { state.title = e.target.value; render(); });
-            eventSubtitleInput.addEventListener('input', (e) => { state.subtitle = e.target.value; render(); });
-            toggleSparkle.addEventListener('change', (e) => { state.showSparkle = e.target.checked; render(); });
-            toggleFbMask.addEventListener('change', (e) => { state.showFbMask = e.target.checked; render(); });
-
-            // --- Xuất file PNG ---
             function exportCanvas(frameOnly) {
                 try {
                     render({ frameOnly: frameOnly, showMask: false });
-                    const link = document.createElement('a');
-                    link.download = frameOnly
+                    const filename = frameOnly
                         ? 'KhungTrongSuot_OmegaPilates_YEP2026.png'
                         : 'Avatar_OmegaPilates_YEP2026.png';
-                    link.href = canvas.toDataURL('image/png', 1.0);
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    // Vẽ lại bản xem trước có mask
+                    const dataUrl = canvas.toDataURL('image/png', 1.0);
+
+                    // Mở modal xem trước ảnh sắc nét (dự phòng chắc chắn cho mọi thiết bị & iframe)
+                    exportPreviewImg.src = dataUrl;
+                    modalTitle.textContent = frameOnly ? 'Lưu Khung trong suốt (.PNG)' : 'Lưu Avatar hoàn chỉnh (.PNG)';
+                    exportModal.classList.remove('hidden');
+                    exportModal.classList.add('flex');
+
+                    currentExportData = { blob: null, dataUrl, filename };
+
+                    // Chuyển sang Blob để hỗ trợ iOS Share Sheet ("Lưu hình ảnh" trực tiếp vào Photos)
+                    if (canvas.toBlob) {
+                        canvas.toBlob((blob) => {
+                            currentExportData.blob = blob;
+                            // Tự động mở bảng chia sẻ trên thiết bị di động có hỗ trợ File Share
+                            const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                            if (isIos) {
+                                shareImageOnIos(blob, filename);
+                            }
+                        }, 'image/png', 1.0);
+                    }
+
+                    // Vẽ lại bản xem trước có mask cắt tròn Facebook
                     render();
-                    showToast(frameOnly ? 'Đã tải khung trong suốt (.PNG)!' : 'Đã tải ảnh Avatar 1080×1080 (.PNG)!');
                 } catch (err) {
                     render();
                     showToast('Có lỗi khi xuất ảnh, vui lòng thử lại.');
